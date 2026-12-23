@@ -117,6 +117,7 @@ body { background: var(--color-page); color: var(--color-ink); }
 }
 .icon-btn:hover { background: var(--cream); border-color: var(--cream-press); box-shadow: var(--glow); translate: 0 -2px; }
 .icon-btn:active { scale: .94; }
+.icon-btn:disabled { opacity: .4; cursor: not-allowed; translate: none; box-shadow: none; scale: 1; }
 .icon-btn svg { transition: scale .5s var(--pop); }
 .icon-btn:hover svg { scale: 1.12; }
 .icon-btn:hover path { stroke-dasharray: 100; animation: icon-draw .7s var(--slide) both; }
@@ -167,7 +168,20 @@ body { background: var(--color-page); color: var(--color-ink); }
 .rail .side img { height: 100%; width: auto; max-width: none; }
 .rail button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 
-@media (max-width: 640px) { .rail .price-tag { zoom: .75; } }
+@media (max-width: 640px) { :is(.rail, .shoe) .price-tag { zoom: .75; } }
+
+/* Halaman sepatu: gambar diam 4:3; lembar putaran 4 kolom x 6 baris */
+.shoe { position: relative; display: block; width: min(100%, (90svh - 3.75rem) * 4 / 3); margin-inline: auto; aspect-ratio: 4 / 3; cursor: pointer; transition: translate .4s var(--bounce); }
+.shoe:hover { translate: 0 -6px; }
+.shoe:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.shoe > :is(img, .strip) { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.shoe > .is-shown { visibility: visible; }
+.shoe .strip { clip-path: inset(0 2px); } /* bingkai tetangga bisa bocor sepersekian piksel */
+.shoe .strip img { width: 400%; max-width: none; height: auto; }
+.swap-in > * { animation: swap-in .5s var(--ease) both; }
+.swap-in > :nth-child(2) { animation-delay: .08s; }
+.swap-in > :nth-child(n + 3) { animation-delay: .16s; }
+@keyframes swap-in { from { opacity: 0; transform: translateY(22px); } }
 
 /* Close up: halaman di belakangnya tetap terlihat samar */
 .closeup {
@@ -190,7 +204,7 @@ body { background: var(--color-page); color: var(--color-ink); }
   filter: drop-shadow(0 8px 14px rgb(0 0 0 / .35)); transform-origin: 50% 12px;
   opacity: 0; scale: .8; rotate: -10deg; transition: opacity .2s ease, scale .45s var(--pop), rotate .45s var(--pop);
 }
-:is(.price-spot:is(:hover, :focus-visible), .rail .is-active) .price-tag { opacity: 1; scale: 1; rotate: 0deg; }
+:is(.price-spot:is(:hover, :focus-visible), .rail .is-active, .shoe:not(:has(.strip.is-shown)) .shoe-area:hover + * + *) .price-tag { opacity: 1; scale: 1; rotate: 0deg; }
 .price-tag-paper {
   display: grid; justify-items: center; gap: 6px; min-width: 84px; padding: 28px 14px 14px;
   color: var(--color-ink);
@@ -205,7 +219,8 @@ body { background: var(--color-page); color: var(--color-ink); }
   .card-hover:hover { translate: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .press::before { transition: none; }
-  .press:hover, .sidebar-item:hover { translate: none; }
+  .press:hover, .sidebar-item:hover, .shoe:hover { translate: none; }
+  .swap-in > * { animation: none; }
   .sidebar, .sidebar::backdrop, .closeup, .closeup::backdrop { transition: none; }
   .press:active, .press .cta-icon, .press svg { scale: 1 !important; }
   .press path { animation: none !important; }

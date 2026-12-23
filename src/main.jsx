@@ -5,6 +5,7 @@ import './index.css'
 import ClothesRail from './ClothesRail'
 import Collection from './Collection'
 import Hero from './Hero'
+import Shoes from './Shoes'
 import Sidebar from './Sidebar'
 import { hoodies, pants } from './products'
 
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')).render(
       <Collection />
       <ClothesRail id="hoodie" kind="Hoodie" title="Satu warna sudah cukup" items={hoodies} />
       <ClothesRail id="celana" kind="Kargo" title="Kargo tanpa ribet" items={pants} className="bg-steel [--veil:var(--color-steel)]" />
+      <Shoes />
     </main>
   </>,
 )

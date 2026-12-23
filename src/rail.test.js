@@ -1,7 +1,7 @@
 // npm test
 import assert from 'node:assert'
 import test from 'node:test'
-import { dollars, finalPrice, findCoupon } from './products.js'
+import { atSize, dollars, finalPrice, findCoupon } from './products.js'
 import { pickItem, railOffset } from './rail.js'
 
 test('kursor yang diam berakhir di satu baju, tidak berkedip', () => {
@@ -21,6 +21,8 @@ test('harga setelah diskon dan kupon', () => {
   assert.equal(finalPrice({ price: 89 }), 89)
   assert.equal(finalPrice({ price: 89, discount: 20 }), 71.2)
   assert.equal(finalPrice({ price: 95, discount: 15 }, 10), 72.68)
+  assert.equal(finalPrice(atSize({ price: 130, sizeStep: 5, discount: 15 }, 4)), 127.5)
+  assert.equal(finalPrice(atSize({ price: 89 }, 3)), 89)
   assert.equal(dollars(71.2), '$71.20')
   assert.equal(dollars(89), '$89')
 })

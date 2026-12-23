@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", sans-serif;
+  --font-display: "Anton", sans-serif;
+  --color-page: #e4e4e4;
+  --color-ink: #232322;
+  --color-night: #111111;
+  --color-type: #6c6c6c;
+  --color-steel: #a9b3b9;
+}
+
+:root {
+  --accent: #232322; --accent-hover: #3a3a38; --accent-press: #6f6f6c;
+  --surface: #f1f1f0; --border: #c6c6c4;
+  --cream: #e6e1d8; --cream-press: #c9c3b8; --on-cream: #232322;
+  --top: clamp(52px, 8svh, 64px);
+  --glow: 0 0 0 1px rgb(35 35 34 / .14), 0 6px 18px -8px rgb(35 35 34 / .5);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --slide: cubic-bezier(.65, 0, .35, 1);
+  --bounce: cubic-bezier(.175, .885, .32, 1.275);
+  --pop: cubic-bezier(.34, 1.56, .64, 1);
+  --t-ui: background-color .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease, translate .4s var(--bounce), scale .2s ease;
+}
+
+/* Layar lebar: UNKNOWN tidak sampai ke tombol menu, jadi boleh naik sejajar dengannya */
+@media (min-aspect-ratio: 7/4) { :root { --top: 4svh; } }
+body { background: var(--color-page); color: var(--color-ink); }
+
+/* Komposisi poster: semua lapisan diukur dari telapak (--feet) dan tinggi model (--model). */
+.hero { --feet: 268px; --model: calc(86svh - var(--feet)); }
+.hero-studio { height: calc(100svh - var(--feet) * .7); mask-image: linear-gradient(#000 80%, transparent); }
+.hero-wordmark { inset-inline: 4vw; width: 92vw; top: var(--top); height: calc(100svh - var(--top) - var(--feet) - var(--model) * .36); }
+.hero-crowd {
+  bottom: calc(var(--feet) + var(--model) * .196);
+  height: max(var(--model) * .7485, 100vw * 640 / 1824);
+  aspect-ratio: 1824 / 640;
+}
+.hero-model { bottom: var(--feet); height: var(--model); }
+/* Langit-langit studio: hanya terlihat saat kamera menengadah di awal */
+.hero-ceiling::after {
+  content: ""; position: absolute; left: 50%; top: 22%;
+  width: min(64vw, 90svh); aspect-ratio: 2;
+  transform: translateX(-50%) perspective(70svh) rotateX(38deg);
+  background: #fff; border-radius: 6px;
+  box-shadow: 0 0 24px 6px #fff, 0 0 16svh 7svh rgb(255 255 255 / .75);
+}
+
+/* Bayangan di bawah sepatu depan dan belakang */
+.hero-model::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; translate: -50% 0;
+  bottom: -2%; height: 14%; width: calc(var(--model) * .5);
+  background:
+    radial-gradient(18% 13% at 42% 84%, rgb(0 0 0 / .5), transparent),
+    radial-gradient(15% 11% at 61% 24%, rgb(0 0 0 / .4), transparent),
+    radial-gradient(46% 34% at 46% 62%, rgb(0 0 0 / .16), transparent);
+}
+
+@media (orientation: landscape) {
+  .hero { --feet: 3svh; --model: 88svh; }
+  .hero-studio { height: 100%; mask-image: none; }
+  /* Sebesar mungkin tanpa mengubah proporsi huruf; 48px + 6.5svh = ruang untuk baris teks di bawah */
+  .hero-wordmark { top: var(--top); inset-inline: 0; margin-inline: auto; width: auto; aspect-ratio: 1.84; height: min(93.5svh - 48px - var(--top), 94vw / 1.84); }
+  .hero-wordmark:has(+ .hero-liquid[data-ready]) { color: transparent; }
+}
+
+/* Muncul saat di-scroll */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 1s var(--ease) var(--d, 0ms), transform 1s var(--ease) var(--d, 0ms);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* Tombol */
+.press { position: relative; isolation: isolate; }
+.press::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--fill); clip-path: inset(0 100% 0 0);
+  transition: clip-path .27s var(--slide);
+}
+.press.is-pressed::before { clip-path: inset(0); }
+.press.is-pressed.is-pressed { color: var(--on-fill); transition: var(--t-ui), color .15s ease .08s; }
+.press:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 42px; padding: 0 20px; border-radius: 100px;
+  font-weight: 700; font-size: 14px; white-space: nowrap; cursor: pointer;
+  transition: var(--t-ui);
+}
+.btn:hover { translate: 0 -3px; box-shadow: var(--glow); }
+.btn:active { scale: .97; }
+.btn-primary { background: var(--accent); color: #fff; --fill: var(--accent-press); --on-fill: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); --fill: var(--accent); --on-fill: #fff; }
+.btn-secondary:hover { background: var(--cream); }
+/* Pilihan (radio di dalam tombol): sapuannya menetap selama terpilih */
+.press:has(:checked)::before { clip-path: inset(0); }
+.press:has(:checked) { color: var(--on-fill); }
+.press:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.btn-cta { height: 48px; padding: 4px 4px 4px 22px; gap: 18px; justify-content: space-between; }
+.cta-icon {
+  width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: var(--cream); color: var(--on-cream);
+  transition: scale .5s var(--pop), background-color .3s ease;
+}
+.btn-cta:hover .cta-icon { scale: 1.12; background: #fff; }
+.btn-cta.is-pressed .cta-icon { scale: .92; }
+.btn-cta:is(:hover, .is-pressed) .ic-arrowRight path { animation: arrow-in .45s var(--pop) both; }
+@keyframes arrow-in { from { translate: -14px 0; opacity: 0; } 40% { opacity: 1; } to { translate: 0 0; opacity: 1; } }
+
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center;
+  background: var(--surface); color: var(--on-cream); border: 1px solid var(--border); cursor: pointer;
+  transition: var(--t-ui); --fill: var(--cream-press); --on-fill: var(--on-cream);
+}
+.icon-btn:hover { background: var(--cream); border-color: var(--cream-press); box-shadow: var(--glow); translate: 0 -2px; }
+.icon-btn:active { scale: .94; }
+.icon-btn svg { transition: scale .5s var(--pop); }
+.icon-btn:hover svg { scale: 1.12; }
+.icon-btn:hover path { stroke-dasharray: 100; animation: icon-draw .7s var(--slide) both; }
+@keyframes icon-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* Sidebar */
+.sidebar {
+  width: min(400px, 88vw); height: 100dvh; max-height: none; margin: 0; overflow-y: auto; overscroll-behavior: contain;
+  translate: -100% 0; transition: translate .45s var(--ease), display .45s allow-discrete, overlay .45s allow-discrete;
+}
+.sidebar[open] { translate: 0 0; }
+.sidebar::backdrop { background: rgb(0 0 0 / .45); opacity: 0; transition: opacity .45s ease, display .45s allow-discrete, overlay .45s allow-discrete; }
+.sidebar[open]::backdrop { opacity: 1; }
+@starting-style {
+  .sidebar[open] { translate: -100% 0; }
+  .sidebar[open]::backdrop { opacity: 0; }
+}
+.sidebar-item { display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: translate .4s var(--bounce), text-shadow .3s ease; }
+.sidebar-item::-webkit-details-marker { display: none; }
+.sidebar-item::after { content: "+"; font-family: var(--font-sans); font-size: 28px; font-weight: 300; }
+[open] > .sidebar-item::after { content: "−"; }
+.sidebar-item:hover { translate: 0 -2px; text-shadow: 0 6px 18px rgb(255 255 255 / .35); }
+.sidebar .press:focus-visible, .sidebar-item:focus-visible { outline: 2px solid var(--color-page); outline-offset: 3px; }
+
+/* Rel baju: gerak dan posisinya diatur rail.js */
+.rail {
+  --front: min(34vw, 46svh); --height: calc(var(--front) * 1.35); --bar: 12px;
+  position: relative; display: flex; flex-wrap: wrap; justify-content: center;
+}
+.rail button { position: relative; display: block; }
+.rail .front { height: var(--height); width: auto; max-width: none; pointer-events: none; user-select: none; }
+.rail .side { display: none; }
+.rail.is-ready { display: block; height: calc(var(--height) + 24px); touch-action: pan-y; }
+.rail.is-ready::before { /* batang besi */
+  content: ""; position: absolute; inset: 0 0 auto; height: var(--bar); border-radius: 99px;
+  background: linear-gradient(#8d8d8d, #f4f4f4 30%, #a5a5a5 60%, #4c4c4c); box-shadow: 0 8px 14px rgb(0 0 0 / .25);
+}
+.rail.is-ready li { position: absolute; top: 0; left: 50%; width: 0; }
+.rail.is-ready li.is-active { z-index: 1; }
+.rail.is-ready button {
+  width: calc(var(--front) * .3); height: var(--height); margin-left: calc(var(--front) * -.15);
+  transform-origin: 50% 0; cursor: pointer;
+}
+.rail.is-ready .is-active button { width: var(--front); margin-left: calc(var(--front) / -2); }
+.rail.is-ready :is(.front, .side) { display: block; position: absolute; top: 0; left: 50%; translate: -50% 0; }
+/* Jendela satu bingkai (480x680, skala .6) di atas deretan bingkai putarannya */
+.rail .side { width: calc(var(--height) * .8); height: calc(var(--height) * 680 / 600); overflow: hidden; pointer-events: none; }
+.rail .side img { height: 100%; width: auto; max-width: none; }
+.rail button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+
+@media (max-width: 640px) { .rail .price-tag { zoom: .75; } }
+
+/* Close up: halaman di belakangnya tetap terlihat samar */
+.closeup {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; overflow: hidden auto; overscroll-behavior: contain;
+  opacity: 0; transition: opacity .3s ease, display .3s allow-discrete, overlay .3s allow-discrete;
+}
+.closeup[open] { opacity: 1; }
+.closeup::backdrop {
+  background: color-mix(in srgb, var(--veil, var(--color-page)) 78%, transparent); backdrop-filter: blur(5px);
+  opacity: 0; transition: opacity .45s ease, display .45s allow-discrete, overlay .45s allow-discrete;
+}
+.closeup[open]::backdrop { opacity: 1; }
+@starting-style { .closeup[open]::backdrop { opacity: 0; } }
+
+.card-hover { transition: translate .4s var(--bounce), box-shadow .3s ease; }
+.card-hover:hover { translate: 0 -3px; box-shadow: 0 0 0 1px rgb(255 255 255 / .25), 0 10px 34px -8px rgb(255 255 255 / .35); }
+
+/* Label harga: kertas gantung dengan lubang tali */
+.price-tag {
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / .35)); transform-origin: 50% 12px;
+  opacity: 0; scale: .8; rotate: -10deg; transition: opacity .2s ease, scale .45s var(--pop), rotate .45s var(--pop);
+}
+:is(.price-spot:is(:hover, :focus-visible), .rail .is-active) .price-tag { opacity: 1; scale: 1; rotate: 0deg; }
+.price-tag-paper {
+  display: grid; justify-items: center; gap: 6px; min-width: 84px; padding: 28px 14px 14px;
+  color: var(--color-ink);
+  background: radial-gradient(circle at 50% 14px, transparent 4px, var(--surface) 4.5px);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
+}
+@media (max-height: 480px) {
+  .price-tag { zoom: .7; }}
+
+@media (prefers-reduced-motion: reduce) {
+  .price-tag { scale: 1; rotate: 0deg; }
+  .card-hover:hover { translate: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .press::before { transition: none; }
+  .press:hover, .sidebar-item:hover { translate: none; }
+  .sidebar, .sidebar::backdrop, .closeup, .closeup::backdrop { transition: none; }
+  .press:active, .press .cta-icon, .press svg { scale: 1 !important; }
+  .press path { animation: none !important; }
+}

@@ -63,6 +63,8 @@ body { background: var(--color-page); color: var(--color-ink); }
   .hero-wordmark { top: var(--top); inset-inline: 0; margin-inline: auto; width: auto; aspect-ratio: 1.84; height: min(93.5svh - 48px - var(--top), 94vw / 1.84); }
   .hero-wordmark:has(+ .hero-liquid[data-ready]) { color: transparent; }
 }
+/* Desktop: dilebarkan sampai tepat sebelum tombol menu (3vw + 40px + jarak 16px di tiap sisi) */
+@media (min-width: 1024px) and (min-aspect-ratio: 7/4) { .hero-wordmark { width: calc(94vw - 112px); aspect-ratio: auto; } }
 
 /* Muncul saat di-scroll */
 .reveal {

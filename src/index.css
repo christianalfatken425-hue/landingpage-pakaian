@@ -235,6 +235,45 @@ body { background: var(--color-page); color: var(--color-ink); }
 .swatch:has(:checked) { outline-color: var(--accent); }
 .swatch:has(:focus-visible) { outline: 3px dashed var(--accent); }
 
+/* Halaman penutup: foto buram berbintik, tajam hanya di dalam kotak fokus (--x, --y = tengahnya; digerakkan Closing.jsx) */
+.focus-page {
+  --x: 75vw; --y: 20svh; --w: clamp(170px, 21vw, 340px); --h: clamp(130px, 30svh, 260px); --paper: #eeedea;
+  position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: 100svh; padding: 5svh 0;
+}
+.focus-layer { position: absolute; inset: 0; z-index: -2; background: var(--paper); isolation: isolate; }
+.focus-photo { position: absolute; top: 0; height: 100%; aspect-ratio: 3 / 4; mix-blend-mode: multiply; }
+.focus-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Paling lebar 36vw yang terlihat; sisanya keluar layar di sisi luar */
+.focus-kargo { left: min(0px, 36vw - 75svh); rotate: 180deg; }
+.focus-hoodie { right: min(0px, 36vw - 75svh); mask-image: linear-gradient(90deg, transparent, #000 9%); }
+.is-blurred::after {
+  content: ""; position: absolute; inset: 0; opacity: .36; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.is-sharp { clip-path: inset(calc(var(--y) - var(--h) / 2) calc(100% - var(--x) - var(--w) / 2) calc(100% - var(--y) - var(--h) / 2) calc(var(--x) - var(--w) / 2)); }
+.focus-lines { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.focus-lines i { position: absolute; background: rgb(255 255 255 / .7); box-shadow: 0 0 0 .5px rgb(35 35 34 / .08); }
+.focus-lines i:nth-child(-n + 2) { inset: 0 auto; width: 1px; }
+.focus-lines i:nth-child(n + 3) { inset: auto 0; height: 1px; }
+.focus-lines i:nth-child(1) { left: calc(var(--x) - var(--w) / 2); }
+.focus-lines i:nth-child(2) { left: calc(var(--x) + var(--w) / 2); }
+.focus-lines i:nth-child(3) { top: calc(var(--y) - var(--h) / 2); }
+.focus-lines i:nth-child(4) { top: calc(var(--y) + var(--h) / 2); }
+.focus-note {
+  position: absolute; left: clamp(8px, var(--x) - var(--w) / 2, 100% - var(--w) - 8px); top: calc(var(--y) + var(--h) / 2 + 10px); max-width: var(--w);
+  padding: 6px 10px; background: var(--paper);
+  font: 500 13px / 1.35 var(--font-mono); pointer-events: none; transition: opacity .3s ease;
+}
+.focus-words { width: min(27vw, 440px); text-align: center; }
+@media (orientation: portrait) {
+  /* Bertumpuk seperti poster: kargo terbalik di atas, tulisan, lalu hoodie rebah di bawah */
+  .focus-page { --w: 46vw; --h: 34vw; padding: 76vw 0 76vw; }
+  .focus-photo { height: auto; }
+  .focus-kargo { top: auto; bottom: calc(100% - 74vw); left: 0; width: 100%; mask-image: linear-gradient(transparent, #000 16%); }
+  .focus-hoodie { top: auto; right: auto; left: 12.5vw; bottom: -14vw; width: 75vw; rotate: -90deg; mask-image: linear-gradient(270deg, transparent, #000 14%); }
+  .focus-words { width: min(100% - 40px, 440px); }
+}
+
 /* Close up: halaman di belakangnya tetap terlihat samar */
 .closeup {
   width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; overflow: hidden auto; overscroll-behavior: contain;

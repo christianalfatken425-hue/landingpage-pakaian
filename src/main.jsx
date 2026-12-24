@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource/anton/latin.css'
 import '@fontsource-variable/archivo/wght.css'
 import './index.css'
+import Closing from './Closing'
 import ClothesRail from './ClothesRail'
 import Collection from './Collection'
 import Fashion from './Fashion'
@@ -22,6 +23,7 @@ createRoot(document.getElementById('root')).render(
       <Shoes />
       <Fashion />
       <Outfit />
+      <Closing />
     </main>
   </>,
 )

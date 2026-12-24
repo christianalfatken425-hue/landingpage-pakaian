@@ -1,4 +1,4 @@
-const FRAMES = 12; // bingkai di *-putar.webp, sama dengan tools/potong-baju.py
+export const FRAMES = 12; // bingkai di *-putar.webp, sama dengan tools/potong-baju.py
 
 /* Baju aktif tetap di tempat; tetangganya tergeser `push` px ke kiri/kanan. */
 export const railOffset = (i, active, push) => (active < 0 ? 0 : Math.sign(i - active) * push);

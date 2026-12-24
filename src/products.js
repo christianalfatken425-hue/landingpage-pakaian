@@ -44,6 +44,12 @@ export function findCoupon(input) {
 export const finalPrice = ({ price, discount = 0 }, couponPercent = 0) =>
   Math.round(price * (100 - discount) * (100 - couponPercent) / 100) / 100
 
+/** Total beberapa barang setelah diskon masing-masing, dan total sebelum diskon. */
+export const bundlePrice = (items) => ({
+  total: Math.round(items.reduce((sum, item) => sum + finalPrice(item), 0) * 100) / 100,
+  before: items.reduce((sum, { price }) => sum + price, 0),
+})
+
 /** Barang dengan harga untuk ukuran ke-n; tanpa sizeStep semua ukuran sama harganya. */
 export const atSize = (item, n) => ({ ...item, price: item.price + (item.sizeStep ?? 0) * n })
 

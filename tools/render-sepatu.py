@@ -1,4 +1,5 @@
-"""Foto sepasang sepatu -> public/sepatu/{nama}.webp (panggung diam) dan {nama}-putar.webp (bingkai ruangan berputar ke sepatu berikutnya).
+"""Foto sepasang sepatu -> public/sepatu/{nama}.webp (panggung diam) dan {nama}-putar.webp (bingkai ruangan berputar ke sepatu berikutnya),
+dan {nama}-lepas.webp (sepasang tanpa latar, untuk halaman padu padan).
 
 Jalankan dari akar proyek: python tools/render-sepatu.py   (butuh numpy dan opencv-python-headless)
 Sepatu depan di foto dipisahkan dan diberi kedalaman; cerminnya menjadi pasangannya di atas balok kayu buatan.
@@ -284,6 +285,26 @@ def still(name):
     cv2.imwrite(str(OUT / f"{name}.webp"), shrink(render([(build(name, 3), 0)], 2800, 2100), (1400, 1050)), [cv2.IMWRITE_WEBP_QUALITY, 86])
 
 
+def loose_pair(name):
+    """Sepatu depan dan kembarannya sedikit di belakang, tanpa latar."""
+    color, alpha = front_shoe(name, FILES[name])
+    x, y, w, h = cv2.boundingRect((alpha > .02).astype(np.uint8))
+    alpha = alpha[y:y + h, x:x + w, None]
+    color = clean_rim(color[y:y + h, x:x + w].copy(), (alpha[..., 0] > .5).astype(np.uint8), 2)
+    right, up = round(w * .2), round(h * .2)
+    out = np.zeros((h + up, w + right, 4), np.float32)
+    out[:h, right:] = np.dstack([color * .82, alpha])
+    front = out[up:, :w]
+    cover = alpha + front[..., 3:] * (1 - alpha)
+    front[..., :3] = (color * alpha + front[..., :3] * front[..., 3:] * (1 - alpha)) / np.maximum(cover, 1e-4)
+    front[..., 3:] = cover
+    size = 640, round(640 * out.shape[0] / out.shape[1])
+    small = cv2.resize(out, size, interpolation=cv2.INTER_AREA)
+    canvas = np.zeros((480, 640, 4), np.float32)  # semua berdiri di garis lantai yang sama
+    canvas[-size[1]:] = small
+    cv2.imwrite(str(OUT / f"{name}-lepas.webp"), np.uint8(np.clip(canvas, 0, 1) * 255), [cv2.IMWRITE_WEBP_QUALITY, 88])
+
+
 def sweep(job):
     """Sebagian bingkai putaran dari `name` ke `after`. Lajunya sudah melambat di awal dan akhir."""
     name, after, numbers = job
@@ -300,6 +321,7 @@ if __name__ == "__main__":
     names = list(FILES)
     with Pool(6) as pool:
         stills = pool.map_async(still, names, chunksize=1)
+        pool.map(loose_pair, names)
         jobs = [(name, names[(i + 1) % len(names)], range(half, half + FRAMES // 2)) for i, name in enumerate(names) for half in (0, FRAMES // 2)]
         parts = pool.map(sweep, jobs, chunksize=1)
         stills.get()

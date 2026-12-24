@@ -153,8 +153,8 @@ body { background: var(--color-page); color: var(--color-ink); }
 .rail .front { height: var(--height); width: auto; max-width: none; pointer-events: none; user-select: none; }
 .rail .side { display: none; }
 .rail.is-ready { display: block; height: calc(var(--height) + 24px); touch-action: pan-y; }
-.rail.is-ready::before { /* batang besi */
-  content: ""; position: absolute; inset: 0 0 auto; height: var(--bar); border-radius: 99px;
+:is(.rail.is-ready, .wardrobe)::before { /* batang besi */
+  content: ""; position: absolute; inset: 0 0 auto var(--bar-from, 0); height: var(--bar); border-radius: 99px;
   background: linear-gradient(#8d8d8d, #f4f4f4 30%, #a5a5a5 60%, #4c4c4c); box-shadow: 0 8px 14px rgb(0 0 0 / .25);
 }
 .rail.is-ready li { position: absolute; top: 0; left: 50%; width: 0; }
@@ -208,6 +208,33 @@ body { background: var(--color-page); color: var(--color-ink); }
 .poster.solo .poster-back p { left: 24%; top: 27%; width: 54%; }
 .poster.flip .poster-name { right: auto; left: 4cqw; }
 
+/* Halaman padu padan: tiap barang punya jendela sendiri, warna lain menunggu di luar jendela dan meluncur lewat gantungan */
+.wardrobe { --bar: 12px; --bar-from: -100vw; position: relative; width: min(100%, 82svh * 1.4); aspect-ratio: 1.4; margin-inline: auto; container-type: size; }
+.reel { position: absolute; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.reel-strip { display: flex; height: 100%; translate: calc(var(--at) * -100%) 0; }
+/* Bingkai putaran (480x680, skala .6) sama dengan di rel baju; --frame, --front, dan --swing diatur Hanger.jsx */
+.hanger { top: 0; height: calc(var(--height) * 680 / 600); }
+.hung { position: relative; flex: none; width: 100%; transform-origin: 50% 0; rotate: var(--swing); }
+.hung :is(.side, .front) { position: absolute; top: 0; left: 50%; translate: -50% 0; }
+.hung .side { height: 100%; aspect-ratio: 480 / 680; overflow: hidden; opacity: calc(1 - var(--front) * var(--front) * var(--front)); }
+.hung .side img { height: 100%; width: auto; max-width: none; transform: translateX(calc(var(--frame) * -100% / 12)); }
+.hung .front { height: var(--height); width: auto; max-width: none; opacity: var(--front); }
+.reel-hoodie { --height: 90cqh; z-index: 1; left: -4%; width: calc(var(--height) * .85); }
+.reel-celana { --height: 97cqh; left: 32%; width: calc(var(--height) * .74); }
+.reel-sepatu { z-index: 1; right: -3%; bottom: 0; width: 45%; aspect-ratio: 640 / 500; }
+.reel-sepatu .reel-strip { transition: translate 1.5s var(--slide); }
+.reel-sepatu img { flex: none; width: 100%; height: 100%; object-fit: contain; padding: 0 6% 7%; filter: drop-shadow(0 8px 6px rgb(0 0 0 / .28)); }
+.swatch {
+  display: block; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  background: var(--surface) var(--photo) var(--crop); box-shadow: inset 0 0 0 1px rgb(35 35 34 / .16);
+  outline: 2px solid transparent; outline-offset: 3px; transition: var(--t-ui), outline-color .3s ease;
+}
+@media (max-width: 639px) { .swatch { width: 38px; height: 38px; } }
+.swatch:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px rgb(35 35 34 / .16), var(--glow); }
+.swatch:active { scale: .94; }
+.swatch:has(:checked) { outline-color: var(--accent); }
+.swatch:has(:focus-visible) { outline: 3px dashed var(--accent); }
+
 /* Close up: halaman di belakangnya tetap terlihat samar */
 .closeup {
   width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; overflow: hidden auto; overscroll-behavior: contain;
@@ -248,6 +275,8 @@ body { background: var(--color-page); color: var(--color-ink); }
   .press::before { transition: none; }
   .press:hover, .sidebar-item:hover, .shoe:hover { translate: none; }
   .swap-in > * { animation: none; }
+  .reel-sepatu .reel-strip { transition: none; }
+  .swatch:is(:hover, :active) { translate: none; scale: 1; }
   .poster-word { transition: none; }
   .sidebar, .sidebar::backdrop, .closeup, .closeup::backdrop { transition: none; }
   .press:active, .press .cta-icon, .press svg { scale: 1 !important; }

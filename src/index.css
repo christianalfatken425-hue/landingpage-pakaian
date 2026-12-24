@@ -185,6 +185,20 @@ body { background: var(--color-page); color: var(--color-ink); }
 .swap-in > :nth-child(n + 3) { animation-delay: .16s; }
 @keyframes swap-in { from { opacity: 0; transform: translateY(22px); } }
 
+/* Halaman fashion: poster berdempetan. Semua ukuran di dalam poster mengikuti tinggi model (--man). */
+.posters { display: flex; height: 100svh; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.poster { position: relative; flex: none; width: max(25vw, min(86vw, 54svh)); overflow: hidden; container-type: size; scroll-snap-align: start; }
+@media (min-width: 1024px) and (orientation: landscape) { .poster { width: 25vw; } }
+.poster > * { --man: min(84cqh, 160cqw); position: absolute; }
+.poster-word { inset: 5cqh 5cqw auto; height: calc(90cqh - var(--man) * .86); transition: color .35s ease; }
+/* Kanvas lebih tinggi dari hurufnya: sisanya panjang lelehan */
+.poster-word canvas { position: absolute; top: 0; left: -5cqw; width: 100cqw; height: calc(100% + 6cqh); }
+.poster-word svg:has(+ [data-ready]) { color: transparent; }
+.poster-front { right: 3cqw; bottom: 5cqh; height: var(--man); width: auto; max-width: none; }
+.poster-back { left: 0; bottom: 0; height: calc(var(--man) * 1.19); aspect-ratio: 736 / 1792; }
+.poster-back::after { content: ""; position: absolute; left: 46%; top: 46%; width: 9px; aspect-ratio: 1; border-radius: 50%; background: #f00; }
+.poster-back p { position: absolute; left: 22%; top: 56%; width: 58%; font: 500 clamp(13px, 3.9cqw, 19px) / 1.35 var(--font-mono); }
+
 /* Close up: halaman di belakangnya tetap terlihat samar */
 .closeup {
   width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; overflow: hidden auto; overscroll-behavior: contain;
@@ -223,6 +237,7 @@ body { background: var(--color-page); color: var(--color-ink); }
   .press::before { transition: none; }
   .press:hover, .sidebar-item:hover, .shoe:hover { translate: none; }
   .swap-in > * { animation: none; }
+  .poster-word { transition: none; }
   .sidebar, .sidebar::backdrop, .closeup, .closeup::backdrop { transition: none; }
   .press:active, .press .cta-icon, .press svg { scale: 1 !important; }
   .press path { animation: none !important; }

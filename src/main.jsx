@@ -4,6 +4,7 @@ import '@fontsource-variable/archivo/wght.css'
 import './index.css'
 import ClothesRail from './ClothesRail'
 import Collection from './Collection'
+import Fashion from './Fashion'
 import Hero from './Hero'
 import Shoes from './Shoes'
 import Sidebar from './Sidebar'
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')).render(
       <ClothesRail id="hoodie" kind="Hoodie" title="Satu warna sudah cukup" items={hoodies} />
       <ClothesRail id="celana" kind="Kargo" title="Kargo tanpa ribet" items={pants} className="bg-steel [--veil:var(--color-steel)]" />
       <Shoes />
+      <Fashion />
     </main>
   </>,
 )

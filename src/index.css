@@ -26,6 +26,8 @@
 /* Layar lebar: UNKNOWN tidak sampai ke tombol menu, jadi boleh naik sejajar dengannya */
 @media (min-aspect-ratio: 7/4) { :root { --top: 4svh; } }
 body { background: var(--color-page); color: var(--color-ink); }
+/* Halaman belum bisa digulir selama layar pembuka; gutter menjaga lebarnya tetap sama */
+html:has(.loader) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* Komposisi poster: semua lapisan diukur dari telapak (--feet) dan tinggi model (--model). */
 .hero { --feet: 268px; --model: calc(86svh - var(--feet)); }

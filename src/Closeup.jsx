@@ -30,13 +30,13 @@ export default function Closeup({ picked, kind, folder }) {
 
   return (
     <dialog ref={dialog} aria-labelledby={titleId} className="closeup text-ink">
-      <Button className="icon-btn fixed! z-10 top-2 right-5 landscape:right-[3vw]" aria-label="Tutup" onClick={close}>
+      <Button className="icon-btn fixed! z-10 top-2 right-5 landscape:right-[3vw]" aria-label="Close" onClick={close}>
         <MenuIcon d="M6 6l12 12M18 6L6 18" />
       </Button>
       {picked && (
         <div className="grid min-h-full content-center items-center justify-items-center gap-x-[5vw] gap-y-4 px-5 py-16 landscape:grid-cols-[1.1fr_1fr] landscape:py-6 landscape:sm:justify-items-start"
           onClick={(e) => e.target === e.currentTarget && close()}>
-          <img ref={image} src={`/${folder}/${picked.item.id}-depan.webp`} width="740" height="1000" alt={`${kind} ${picked.item.name}, tampak depan`}
+          <img ref={image} src={`/${folder}/${picked.item.id}-depan.webp`} width="740" height="1000" alt={`${picked.item.name} ${kind}, front view`}
             className="h-[46svh] w-auto max-w-full object-contain landscape:h-[min(88svh,60vw)] landscape:justify-self-end" />
           <Details key={picked.at} item={picked.item} kind={kind} titleId={titleId} sizes={sizes} />
         </div>

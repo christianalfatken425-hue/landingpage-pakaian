@@ -18,8 +18,8 @@ createRoot(document.getElementById('root')).render(
     <main>
       <Hero />
       <Collection />
-      <ClothesRail id="hoodie" kind="Hoodie" title="Satu warna sudah cukup" items={hoodies} />
-      <ClothesRail id="celana" kind="Kargo" title="Kargo tanpa ribet" items={pants} className="bg-steel [--veil:var(--color-steel)]" />
+      <ClothesRail id="hoodie" kind="Hoodie" title="One color is enough" items={hoodies} />
+      <ClothesRail id="celana" kind="Cargos" title="Cargos, kept simple" items={pants} className="bg-steel [--veil:var(--color-steel)]" />
       <Shoes />
       <Fashion />
       <Outfit />

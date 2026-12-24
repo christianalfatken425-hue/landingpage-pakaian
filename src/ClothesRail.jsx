@@ -5,7 +5,7 @@ import { dollars, finalPrice } from './products'
 import { initRail } from './rail'
 import useReveal from './useReveal'
 
-/** Satu halaman rel. `id` = id halaman sekaligus folder gambarnya di public/; `kind` = jenis barang di depan nama warnanya. */
+/** Satu halaman rel. `id` = id halaman sekaligus folder gambarnya di public/; `kind` = jenis barang di belakang nama warnanya. */
 export default function ClothesRail({ id, kind, title, items, className = '' }) {
   const section = useRef(null)
   const rail = useRef(null)
@@ -19,7 +19,7 @@ export default function ClothesRail({ id, kind, title, items, className = '' }) 
       <ul ref={rail} className="rail">
         {items.map((item) => (
           <li key={item.id}>
-            <button type="button" aria-haspopup="dialog" aria-label={`${kind} ${item.name}, ${dollars(finalPrice(item))}`}
+            <button type="button" aria-haspopup="dialog" aria-label={`${item.name} ${kind}, ${dollars(finalPrice(item))}`}
               onClick={(e) => setPicked({ item, at: e.timeStamp, from: e.currentTarget.querySelector('.front').getBoundingClientRect() })}>
               <span className="side"><img src={`/${id}/${item.id}-putar.webp`} width="5760" height="680" loading="lazy" alt="" /></span>
               <img className="front" src={`/${id}/${item.id}-depan.webp`} width="740" height="1000" alt="" />

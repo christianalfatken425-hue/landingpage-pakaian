@@ -26,12 +26,12 @@ export default function Sidebar() {
 
   return (
     <>
-      <Button className="icon-btn absolute! top-2 left-5 z-20 landscape:left-[3vw]" aria-label="Buka menu" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+      <Button className="icon-btn absolute! top-2 left-5 z-20 landscape:left-[3vw]" aria-label="Open menu" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
         <MenuIcon d="M4 7h16M4 12h16M4 17h10" />
       </Button>
       <dialog ref={dialog} aria-label="Menu" className="sidebar bg-night text-page" onClick={(e) => e.target === dialog.current && close()}>
         <div className="min-h-full px-6 py-3">
-          <Button className="icon-btn" aria-label="Tutup menu" onClick={close}>
+          <Button className="icon-btn" aria-label="Close menu" onClick={close}>
             <MenuIcon d="M6 6l12 12M18 6L6 18" />
           </Button>
           <div className="mt-8 border-t border-page/20">

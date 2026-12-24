@@ -1,35 +1,35 @@
 // Harga dalam dolar AS. Harga, diskon, ukuran, dan kupon masih contoh: ganti di sini, semua halaman ikut berubah.
 export const hoodie = { name: 'Hoodie', price: 89 }
-export const kargo = { name: 'Kargo', price: 110 }
-export const sepatu = { name: 'Sepatu', price: 140 }
+export const kargo = { name: 'Cargos', price: 110 }
+export const sepatu = { name: 'Shoes', price: 140 }
 
 // id = nama gambar di public/hoodie, public/celana, dan public/sepatu; discount dalam persen
 export const hoodies = [
-  { id: 'hitam', name: 'Hitam', price: 89 },
-  { id: 'abu', name: 'Abu-abu', price: 89, discount: 20 },
-  { id: 'krem', name: 'Krem', price: 89 },
-  { id: 'cokelat', name: 'Cokelat', price: 95, discount: 30 },
-  { id: 'marun', name: 'Marun', price: 95 },
-  { id: 'zaitun', name: 'Zaitun', price: 89 },
-  { id: 'sage', name: 'Hijau sage', price: 95, discount: 15 },
+  { id: 'hitam', name: 'Black', price: 89 },
+  { id: 'abu', name: 'Gray', price: 89, discount: 20 },
+  { id: 'krem', name: 'Cream', price: 89 },
+  { id: 'cokelat', name: 'Brown', price: 95, discount: 30 },
+  { id: 'marun', name: 'Burgundy', price: 95 },
+  { id: 'zaitun', name: 'Olive', price: 89 },
+  { id: 'sage', name: 'Sage', price: 95, discount: 15 },
   { id: 'navy', name: 'Navy', price: 89 },
 ]
 export const pants = [
-  { id: 'hitam', name: 'Hitam', price: 120 },
-  { id: 'krem', name: 'Krem', price: 110, discount: 25 },
-  { id: 'zaitun', name: 'Zaitun', price: 115 },
+  { id: 'hitam', name: 'Black', price: 120 },
+  { id: 'krem', name: 'Cream', price: 110, discount: 25 },
+  { id: 'zaitun', name: 'Olive', price: 115 },
   { id: 'khaki', name: 'Khaki', price: 110, discount: 15 },
-  { id: 'abu', name: 'Abu-abu', price: 110 },
+  { id: 'abu', name: 'Gray', price: 110 },
 ]
 // price = harga ukuran terkecil; tiap naik satu ukuran bertambah sizeStep dolar. mirrored = ujung sepatu depannya di kanan
 export const shoes = [
-  { id: 'putih', name: 'Putih', price: 140, sizeStep: 5, title: 'Putih yang naikin outfit', text: 'Kaos polos dan jeans biasa pun langsung kelihatan niat. Biar sepatunya yang kerja.' },
-  { id: 'hitam', name: 'Hitam', price: 130, sizeStep: 5, discount: 15, title: 'Kelas pagi, nongkrong malam', text: 'Satu sepatu hitam buat semua jadwalmu. Nggak perlu pulang dulu cuma buat ganti sepatu.' },
-  { id: 'zaitun', mirrored: true, name: 'Zaitun', price: 110, sizeStep: 5, title: 'Kalem, tapi dilirik', text: 'Hijau zaitun, sol cokelat. Cukup beda buat ditanya beli di mana, cukup santai buat ke kampus.' },
-  { id: 'khaki', mirrored: true, name: 'Khaki', price: 150, sizeStep: 5, discount: 20, title: 'Telat? Lari saja', text: 'Solnya bergerigi, modelnya kokoh. Dari parkiran sampai kelas di lantai empat, kamu tetap rapi.' },
+  { id: 'putih', name: 'White', price: 140, sizeStep: 5, title: 'The pair that fixes any fit', text: 'Plain tee, regular jeans, done. Let the shoes do the work.' },
+  { id: 'hitam', name: 'Black', price: 130, sizeStep: 5, discount: 15, title: '9 a.m. class, 9 p.m. plans', text: 'One black pair for your whole day. No running home just to change shoes.' },
+  { id: 'zaitun', mirrored: true, name: 'Olive', price: 110, sizeStep: 5, title: 'Low-key, but people ask', text: 'Olive green, brown sole. Different enough to get noticed, chill enough for class.' },
+  { id: 'khaki', mirrored: true, name: 'Khaki', price: 150, sizeStep: 5, discount: 20, title: 'Running late? Run.', text: 'Grippy sole, sturdy build. From the parking lot to a fourth-floor class, you still look put together.' },
 ]
 export const sizes = ['S', 'M', 'L', 'XL']
-export const shoeSizes = [40, 41, 42, 43, 44]
+export const shoeSizes = [7, 8, 9, 10, 11] // ukuran pria US
 
 // shortcut: kode kupon terbaca di kode halaman, pindahkan pengecekannya ke server begitu ada pembayaran
 const COUPONS = { UNKNOWN10: 10 }

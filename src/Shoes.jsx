@@ -31,8 +31,8 @@ export default function Shoes() {
   const side = (x) => `${shoe.mirrored ? 100 - x : x}%`
   const last = shoeSizes.length - 1
   const tags = [
-    { label: 'Harga', range: [0, last].map((n) => dollars(finalPrice(atSize(shoe, n)))).join(' – '), left: 24, top: 9, area: BACK_SHOE },
-    { label: 'Ukuran', range: `${shoeSizes[0]} – ${shoeSizes[last]}`, left: 74, top: 70, area: FRONT_SHOE },
+    { label: 'Price', range: [0, last].map((n) => dollars(finalPrice(atSize(shoe, n)))).join(' – '), left: 24, top: 9, area: BACK_SHOE },
+    { label: 'US men’s size', range: `${shoeSizes[0]} – ${shoeSizes[last]}`, left: 74, top: 70, area: FRONT_SHOE },
   ]
   useReveal(section)
 
@@ -67,10 +67,10 @@ export default function Shoes() {
   }
 
   return (
-    <section ref={section} id="sepatu" aria-label="Sepatu" className="flex min-h-svh items-center overflow-x-clip bg-white px-5 py-[5svh] sm:px-[3vw]">
+    <section ref={section} id="sepatu" aria-label="Shoes" className="flex min-h-svh items-center overflow-x-clip bg-white px-5 py-[5svh] sm:px-[3vw]">
       <div className="grid w-full items-center gap-x-[4vw] gap-y-6 landscape:grid-cols-[1.25fr_1fr]">
         <div className="reveal">
-          <button type="button" className="shoe" aria-expanded={open} aria-controls="isi-sepatu" aria-label={`Sepatu ${shoe.name}, ${tags.map(({ label, range }) => `${label.toLowerCase()} ${range}`).join(', ')}. ${open ? 'Tutup' : 'Buka'} keranjang`}
+          <button type="button" className="shoe" aria-expanded={open} aria-controls="isi-sepatu" aria-label={`${shoe.name} Shoes, ${tags.map(({ label, range }) => `${label} ${range}`).join(', ')}. ${open ? 'Close' : 'Open'} cart`}
             onClick={() => busy.current || setOpen(!open)}>
             {shoes.map(({ id }, i) => [
               <img key={id} src={`/sepatu/${id}.webp`} width="1400" height="1050" loading="lazy" alt="" className={view.sweep === undefined && i === view.index ? 'is-shown' : ''} />,
@@ -83,31 +83,31 @@ export default function Shoes() {
             {tags.map(({ label, range, left, top }) => (
               <span key={label} className="pointer-events-none absolute" style={{ left: side(left), top: `${top}%` }}>
                 <PaperTag className="-translate-x-1/2">
-                  <span className="text-[13px] leading-none font-semibold">{label}</span>
+                  <span className="text-[13px] leading-none font-semibold whitespace-nowrap">{label}</span>
                   <span className="font-display text-[24px] leading-none whitespace-nowrap">{range}</span>
                 </PaperTag>
               </span>
             ))}
           </button>
           <div className="mt-4 flex items-center justify-center gap-5">
-            <Button className="icon-btn" aria-label="Sepatu sebelumnya" onClick={() => slide(-1)}><MenuIcon d="M15 5l-7 7 7 7" /></Button>
-            <span role="status" className="min-w-12 text-center font-semibold tabular-nums"><span className="sr-only">Sepatu </span>{view.index + 1} / {shoes.length}</span>
-            <Button className="icon-btn" aria-label="Sepatu berikutnya" onClick={() => slide(1)}><MenuIcon d="M9 5l7 7-7 7" /></Button>
+            <Button className="icon-btn" aria-label="Previous shoes" onClick={() => slide(-1)}><MenuIcon d="M15 5l-7 7 7 7" /></Button>
+            <span role="status" className="min-w-12 text-center font-semibold tabular-nums"><span className="sr-only">Shoes </span>{view.index + 1} / {shoes.length}</span>
+            <Button className="icon-btn" aria-label="Next shoes" onClick={() => slide(1)}><MenuIcon d="M9 5l7 7-7 7" /></Button>
           </div>
         </div>
 
         <div ref={panel} id="isi-sepatu" tabIndex={-1} className="reveal min-w-0 outline-none">
           {open ? (
             <div key={`${shoe.id}-keranjang`} className="swap-in relative max-w-sm">
-              <Details item={shoe} kind="Sepatu" titleId="judul-sepatu" sizes={shoeSizes} cart />
-              <Button className="icon-btn absolute! top-0 right-0 min-[1180px]:right-auto min-[1180px]:left-full min-[1180px]:ml-4" aria-label="Tutup keranjang" onClick={() => setOpen(false)}><MenuIcon d="M6 6l12 12M18 6L6 18" /></Button>
+              <Details item={shoe} kind="Shoes" titleId="judul-sepatu" sizes={shoeSizes} sizeLabel="US men’s size" cart />
+              <Button className="icon-btn absolute! top-0 right-0 min-[1180px]:right-auto min-[1180px]:left-full min-[1180px]:ml-4" aria-label="Close cart" onClick={() => setOpen(false)}><MenuIcon d="M6 6l12 12M18 6L6 18" /></Button>
             </div>
           ) : (
             <div key={shoe.id} className="swap-in">
               <h2 className="font-display text-[clamp(2.75rem,6vw,6rem)] leading-none text-balance uppercase">{shoe.title}</h2>
               <p className="mt-4 max-w-[36ch] text-base leading-snug font-medium text-pretty sm:text-lg">{shoe.text}</p>
               <Button className="btn btn-primary btn-cta mt-6" onClick={() => setOpen(true)}>
-                <span>Lihat harganya</span>
+                <span>See the price</span>
                 <span className="cta-icon">
                   <svg className="ic-arrowRight" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />

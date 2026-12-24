@@ -8,10 +8,10 @@ import Wordmark from './Wordmark'
 
 // at = titik di foto aslinya (persen dari kiri, dari atas) yang disorot kotak fokus
 const SPOTS = [
-  { photo: 'hoodie', at: [42, 9], text: 'Kerahnya longgar, nggak mencekik' },
-  { photo: 'kargo', at: [72, 52], text: 'Kantong samping buat HP dan dompet' },
-  { photo: 'hoodie', at: [70, 76], text: 'Saku depan buat tangan yang kedinginan' },
-  { photo: 'kargo', at: [66, 18], text: 'Kakinya longgar, enak dibawa jalan' },
+  { photo: 'hoodie', at: [42, 9], text: 'Roomy neck, never tight' },
+  { photo: 'kargo', at: [72, 52], text: 'Side pockets for phone and wallet' },
+  { photo: 'hoodie', at: [70, 76], text: 'Front pocket for cold hands' },
+  { photo: 'kargo', at: [66, 18], text: 'Loose legs, easy to walk in' },
 ]
 const STAY = 3.6 // detik di tiap titik
 
@@ -73,11 +73,11 @@ export default function Closing() {
 
       <div className="focus-words">
         <div className="reveal"><Wordmark className="mx-auto h-[clamp(72px,13svh,120px)] w-[min(100%,300px)]" /></div>
-        <h2 id="judul-penutup" className="reveal mt-5 font-display text-[clamp(2rem,3.1vw,3.25rem)] leading-[1.05] text-balance uppercase [--d:100ms]">Nyaman dulu, kerennya ikut</h2>
-        <p className="reveal mt-4 text-base leading-snug font-medium text-pretty [--d:200ms]">Potongannya longgar, warnanya kalem. Dari kelas pagi sampai nongkrong malam, kamu nggak perlu pulang buat ganti baju.</p>
+        <h2 id="judul-penutup" className="reveal mt-5 font-display text-[clamp(2rem,3.1vw,3.25rem)] leading-[1.05] text-balance uppercase [--d:100ms]">Comfort first. Style follows.</h2>
+        <p className="reveal mt-4 text-base leading-snug font-medium text-pretty [--d:200ms]">Loose fits, calm colors. From morning class to late-night food runs, you never have to go home and change.</p>
         <div className="reveal mt-6 flex flex-wrap justify-center gap-3 [--d:300ms]">
           <Button className="btn btn-primary btn-cta" onClick={() => scrollToId('padu-padan')}>
-            <span>Rakit outfitku</span>
+            <span>Build my fit</span>
             <span className="cta-icon">
               <svg className="ic-arrowRight" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -85,7 +85,7 @@ export default function Closing() {
             </span>
           </Button>
         </div>
-        <p className="reveal mt-4 text-sm font-semibold [--d:400ms]">Hoodie mulai {cheapest(hoodies)}. Kargo mulai {cheapest(pants)}.</p>
+        <p className="reveal mt-4 text-sm font-semibold [--d:400ms]">Hoodies from {cheapest(hoodies)}. Cargos from {cheapest(pants)}.</p>
       </div>
     </section>
   )

@@ -10,14 +10,14 @@ import Wordmark from './Wordmark'
 // Kunci = id hoodie di products.js; paper = warna kertas poster, dark = kainnya terang jadi tulisannya gelap,
 // shot = flip (duo dibalik) atau solo (model depan dari dekat); tanpa shot = duo
 const POSTERS = {
-  hitam: { paper: '#ffffff', quote: 'Capek, tapi tetap datang.' },
-  abu: { paper: '#f0f0ef', shot: 'solo', dark: true, quote: 'Lagi nggak mau ditanya. Cuma mau duduk.' },
-  krem: { paper: '#d6d6d4', shot: 'flip', dark: true, quote: 'Pelan-pelan juga sampai.' },
-  cokelat: { paper: '#ffffff', quote: 'Kangen rumah, belum bisa pulang.' },
-  marun: { paper: '#ececeb', shot: 'flip', quote: 'Masih sayang, tapi sudah cukup.' },
-  zaitun: { paper: '#ffffff', shot: 'solo', quote: 'Nggak ikut-ikutan. Nggak apa-apa.' },
-  sage: { paper: '#e4e4e4', dark: true, quote: 'Hari ini napas dulu.' },
-  navy: { paper: '#ffffff', shot: 'flip', quote: 'Jam dua pagi, kepala masih ramai.' },
+  hitam: { paper: '#ffffff', quote: 'Tired. Showed up anyway.' },
+  abu: { paper: '#f0f0ef', shot: 'solo', dark: true, quote: 'Don’t ask. I just want to sit.' },
+  krem: { paper: '#d6d6d4', shot: 'flip', dark: true, quote: 'Slow still gets there.' },
+  cokelat: { paper: '#ffffff', quote: 'Homesick. Can’t go home yet.' },
+  marun: { paper: '#ececeb', shot: 'flip', quote: 'Still love you. Still done.' },
+  zaitun: { paper: '#ffffff', shot: 'solo', quote: 'Not following the crowd. I’m good.' },
+  sage: { paper: '#e4e4e4', dark: true, quote: 'Today, I just breathe.' },
+  navy: { paper: '#ffffff', shot: 'flip', quote: '2 a.m. My head is still loud.' },
 }
 
 const FONT_COLORS = ['#1a2cff', '#f0441c', '#0f7a4a', '#d81e5b', '#232322', '#e39a00', '#00788c', '#a3341a']
@@ -80,7 +80,7 @@ function Poster({ id, name, order, color, onEnter }) {
     <li className={`poster reveal ${shot ?? ''}`} style={{ background: paper, '--d': `${(order % 4) * 100}ms` }} onPointerEnter={onEnter}>
       <div className="poster-word" style={{ color }} aria-hidden="true"><Wordmark className="size-full" /><canvas /></div>
       <div className="poster-front">
-        <img src={`/poster/${id}-depan.webp`} width="336" height="960" loading="lazy" className="size-full" alt={`Model memakai hoodie ${name.toLowerCase()} dan celana kargo biru`} />
+        <img src={`/poster/${id}-depan.webp`} width="336" height="960" loading="lazy" className="size-full" alt={`Model wearing the ${name.toLowerCase()} hoodie and blue cargo pants`} />
       </div>
       <div className={`poster-back ${dark ? 'text-ink' : 'text-white'}`}>
         {shot !== 'solo' && <img src={`/poster/${id}-belakang.webp`} width="736" height="1792" loading="lazy" className="size-full" alt="" />}
@@ -118,8 +118,8 @@ export default function Fashion() {
       <ul ref={strip} className="posters">
         {hoodies.map(({ id, name }, order) => <Poster key={id} id={id} name={name} order={order} color={colors[order]} onEnter={() => recolor(order)} />)}
       </ul>
-      <Button className="icon-btn absolute! top-1/2 [@media(max-height:480px)]:top-[30%] left-3" aria-label="Poster sebelumnya" onClick={() => slide(-1)}><MenuIcon d="M15 5l-7 7 7 7" /></Button>
-      <Button className="icon-btn absolute! top-1/2 [@media(max-height:480px)]:top-[30%] right-3" aria-label="Poster berikutnya" onClick={() => slide(1)}><MenuIcon d="M9 5l7 7-7 7" /></Button>
+      <Button className="icon-btn absolute! top-1/2 [@media(max-height:480px)]:top-[30%] left-3" aria-label="Previous posters" onClick={() => slide(-1)}><MenuIcon d="M15 5l-7 7 7 7" /></Button>
+      <Button className="icon-btn absolute! top-1/2 [@media(max-height:480px)]:top-[30%] right-3" aria-label="Next posters" onClick={() => slide(1)}><MenuIcon d="M9 5l7 7-7 7" /></Button>
     </section>
   )
 }

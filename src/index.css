@@ -47,7 +47,7 @@ body { background: var(--color-page); color: var(--color-ink); }
 }
 
 /* Bayangan di bawah sepatu depan dan belakang */
-.hero-model::before {
+:is(.hero-model, .poster-front)::before {
   content: ""; position: absolute; z-index: -1; left: 50%; translate: -50% 0;
   bottom: -2%; height: 14%; width: calc(var(--model) * .5);
   background:
@@ -194,10 +194,19 @@ body { background: var(--color-page); color: var(--color-ink); }
 /* Kanvas lebih tinggi dari hurufnya: sisanya panjang lelehan */
 .poster-word canvas { position: absolute; top: 0; left: -5cqw; width: 100cqw; height: calc(100% + 6cqh); }
 .poster-word svg:has(+ [data-ready]) { color: transparent; }
-.poster-front { right: 3cqw; bottom: 5cqh; height: var(--man); width: auto; max-width: none; }
+/* Dari dekat (solo) memakai ukuran --body yang lebih besar; tulisannya pindah dari punggung ke dada */
+.poster-front { isolation: isolate; --body: var(--man); --model: var(--body); right: 3cqw; top: calc(95cqh - var(--man)); height: var(--body); aspect-ratio: 336 / 960; }
 .poster-back { left: 0; bottom: 0; height: calc(var(--man) * 1.19); aspect-ratio: 736 / 1792; }
 .poster-back::after { content: ""; position: absolute; left: 46%; top: 46%; width: 9px; aspect-ratio: 1; border-radius: 50%; background: #f00; }
-.poster-back p { position: absolute; left: 22%; top: 56%; width: 58%; font: 500 clamp(13px, 3.9cqw, 19px) / 1.35 var(--font-mono); }
+.poster-back p { position: absolute; left: 22%; top: 56%; width: 60%; font: 500 clamp(14px, 4.3cqw, 21px) / 1.35 var(--font-mono); }
+.poster.flip .poster-front { right: auto; left: 3cqw; scale: -1 1; }
+.poster.flip .poster-back { left: auto; right: 0; }
+.poster.flip .poster-back img { scale: -1 1; }
+.poster.solo .poster-front { --body: calc(var(--man) * 1.5); right: 50%; translate: 50% 0; }
+.poster.solo .poster-back { top: calc(95cqh - var(--man)); right: 50%; bottom: auto; left: auto; translate: 50% 0; height: calc(var(--man) * 1.5); aspect-ratio: 336 / 960; }
+.poster.solo .poster-back::after { left: 44%; top: 23%; }
+.poster.solo .poster-back p { left: 24%; top: 27%; width: 54%; }
+.poster.flip .poster-name { right: auto; left: 4cqw; }
 
 /* Close up: halaman di belakangnya tetap terlihat samar */
 .closeup {
@@ -228,7 +237,9 @@ body { background: var(--color-page); color: var(--color-ink); }
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
 }
 @media (max-height: 480px) {
-  .price-tag { zoom: .7; }}
+  .price-tag { zoom: .7; }
+  .poster-name { width: min-content; font-size: 11px; line-height: 1.2; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .price-tag { scale: 1; rotate: 0deg; }

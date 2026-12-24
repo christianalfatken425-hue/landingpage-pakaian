@@ -7,19 +7,20 @@ import { MenuIcon } from './Sidebar'
 import useReveal from './useReveal'
 import Wordmark from './Wordmark'
 
-// Kunci = id hoodie di products.js; paper = warna kertas poster, dark = kainnya terang jadi tulisannya gelap
+// Kunci = id hoodie di products.js; paper = warna kertas poster, dark = kainnya terang jadi tulisannya gelap,
+// shot = flip (duo dibalik) atau solo (model depan dari dekat); tanpa shot = duo
 const POSTERS = {
   hitam: { paper: '#ffffff', quote: 'Capek, tapi tetap datang.' },
-  abu: { paper: '#f1f3f5', dark: true, quote: 'Lagi nggak mau ditanya. Cuma mau duduk.' },
-  krem: { paper: '#e9e4da', dark: true, quote: 'Pelan-pelan juga sampai.' },
-  cokelat: { paper: '#f8f4ef', quote: 'Kangen rumah, belum bisa pulang.' },
-  marun: { paper: '#f9eff0', quote: 'Masih sayang, tapi sudah cukup.' },
-  zaitun: { paper: '#f4f4ea', quote: 'Nggak ikut-ikutan. Nggak apa-apa.' },
-  sage: { paper: '#ffffff', dark: true, quote: 'Hari ini napas dulu.' },
-  navy: { paper: '#edf0f6', quote: 'Jam dua pagi, kepala masih ramai.' },
+  abu: { paper: '#f0f0ef', shot: 'solo', dark: true, quote: 'Lagi nggak mau ditanya. Cuma mau duduk.' },
+  krem: { paper: '#d6d6d4', shot: 'flip', dark: true, quote: 'Pelan-pelan juga sampai.' },
+  cokelat: { paper: '#ffffff', quote: 'Kangen rumah, belum bisa pulang.' },
+  marun: { paper: '#ececeb', shot: 'flip', quote: 'Masih sayang, tapi sudah cukup.' },
+  zaitun: { paper: '#ffffff', shot: 'solo', quote: 'Nggak ikut-ikutan. Nggak apa-apa.' },
+  sage: { paper: '#e4e4e4', dark: true, quote: 'Hari ini napas dulu.' },
+  navy: { paper: '#ffffff', shot: 'flip', quote: 'Jam dua pagi, kepala masih ramai.' },
 }
 
-const FONT_COLORS = ['#1414ff', '#ff3b14', '#00924a', '#ff2e88', '#6a1bff', '#ffae00', '#0090a8', '#d10024']
+const FONT_COLORS = ['#1a2cff', '#f0441c', '#0f7a4a', '#d81e5b', '#232322', '#e39a00', '#00788c', '#a3341a']
 
 /** Lelehkan UNKNOWN di semua poster yang terlihat. Satu pelukis WebGL dipakai bergantian, karena browser membatasi jumlahnya. */
 function meltWords(strip) {
@@ -74,16 +75,18 @@ function meltWords(strip) {
 }
 
 function Poster({ id, name, order, color, onEnter }) {
-  const { paper, dark, quote } = POSTERS[id]
+  const { paper, dark, shot, quote } = POSTERS[id]
   return (
-    <li className="poster reveal" style={{ background: paper, '--d': `${(order % 4) * 100}ms` }} onPointerEnter={onEnter}>
+    <li className={`poster reveal ${shot ?? ''}`} style={{ background: paper, '--d': `${(order % 4) * 100}ms` }} onPointerEnter={onEnter}>
       <div className="poster-word" style={{ color }} aria-hidden="true"><Wordmark className="size-full" /><canvas /></div>
-      <img className="poster-front" src={`/poster/${id}-depan.webp`} width="336" height="960" loading="lazy" alt={`Model memakai hoodie ${name.toLowerCase()} dan celana kargo biru`} />
+      <div className="poster-front">
+        <img src={`/poster/${id}-depan.webp`} width="336" height="960" loading="lazy" className="size-full" alt={`Model memakai hoodie ${name.toLowerCase()} dan celana kargo biru`} />
+      </div>
       <div className={`poster-back ${dark ? 'text-ink' : 'text-white'}`}>
-        <img src={`/poster/${id}-belakang.webp`} width="736" height="1792" loading="lazy" alt="" />
+        {shot !== 'solo' && <img src={`/poster/${id}-belakang.webp`} width="736" height="1792" loading="lazy" className="size-full" alt="" />}
         <p>{quote}</p>
       </div>
-      <p className="absolute right-[4cqw] bottom-[1.5cqh] font-mono text-xs text-ink">{name}</p>
+      <p className="absolute right-[4cqw] bottom-[1.5cqh] poster-name font-mono text-[13px] text-ink">{name}</p>
     </li>
   )
 }

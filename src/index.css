@@ -38,6 +38,8 @@ html:has(.loader) { overflow: hidden; scrollbar-gutter: stable; }
   height: max(var(--model) * .7485, 100vw * 640 / 1824);
   aspect-ratio: 1824 / 640;
 }
+/* Foto pejalan (satu bingkai videonya) sampai video pertama kali tergambar, atau seterusnya kalau HP menolak memutarnya */
+.hero-crowd canvas { background: url(/pejalan.webp) center / cover; }
 .hero-model { bottom: var(--feet); height: var(--model); }
 /* Langit-langit studio: hanya terlihat saat kamera menengadah di awal */
 .hero-ceiling::after {

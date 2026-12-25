@@ -207,9 +207,10 @@ if __name__ == "__main__":
                 rgb, alpha = image[:H].astype(np.float32), image[H:].astype(np.float32) / 255
                 cv2.imwrite(f"cek{i}.png", rgb + 215 * (1 - alpha))
             sys.exit()
+        # 1536x1080: pemutar video di banyak HP hanya sanggup sampai 1920x1088
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H * 2}", "-r", str(FPS),
-             "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+             "-i", "-", "-vf", "scale=1536:1080:out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
              "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
              "-movflags", "+faststart", str(ROOT / "public/pejalan.mp4")], stdin=subprocess.PIPE)
         for image in pool.imap(render, range(FRAMES), chunksize=4):

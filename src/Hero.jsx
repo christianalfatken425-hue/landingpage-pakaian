@@ -18,7 +18,7 @@ const MAX_WAIT = 8000 // md; internet lambat atau berkas gagal tidak boleh menah
 function preload(scene, onProgress) {
   const ready = [
     ...[...scene.querySelectorAll('img')].map((image) => image.decode()),
-    ...[...scene.querySelectorAll('video')].map((video) => video.readyState > 2 || new Promise((done) => { video.oncanplay = video.onerror = done })),
+    ...[...scene.querySelectorAll('video')].map((video) => video.readyState > 2 || new Promise((done) => { video.oncanplay = video.onsuspend = video.onerror = done })),
     document.fonts.load('1em Anton'),
   ]
   let count = 0
@@ -65,7 +65,7 @@ export default function Hero() {
           <img src="/studio.webp" alt="" className="hero-studio absolute inset-x-0 top-0 -z-40 w-full object-cover" />
           <Wordmark className="hero-wordmark absolute -z-30 text-type" />
           <LiquidWordmark playing={playing} className="hero-liquid absolute inset-0 -z-30 size-full portrait:hidden" />
-          <Pedestrians playing={playing} className="hero-crowd absolute left-1/2 -z-20 -translate-x-1/2" />
+          <Pedestrians playing={playing} onBlocked={() => setPlaying(false)} className="hero-crowd absolute left-1/2 -z-20 -translate-x-1/2" />
           {/* Seluruh latar adalah tombol jeda; model dan label harga ada di atasnya */}
           <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause background video' : 'Play background video'}
             className="absolute inset-0 -z-20 cursor-pointer -outline-offset-4 outline-ink focus-visible:outline-2" />

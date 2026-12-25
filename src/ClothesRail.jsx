@@ -16,9 +16,9 @@ export default function ClothesRail({ id, kind, title, items, className = '' }) 
   return (
     <section ref={section} id={id} aria-labelledby={`judul-${id}`} className={`flex min-h-svh flex-col justify-center gap-[5svh] overflow-x-clip px-5 py-[5svh] sm:px-[3vw] ${className}`}>
       <h2 id={`judul-${id}`} className="reveal text-center font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-none text-balance uppercase">{title}</h2>
-      <ul ref={rail} className="rail">
-        {items.map((item) => (
-          <li key={item.id}>
+      <ul ref={rail} className="rail reveal">
+        {items.map((item, i) => (
+          <li key={item.id} style={{ '--d': `${i * 100}ms` }}>
             <button type="button" aria-haspopup="dialog" aria-label={`${item.name} ${kind}, ${dollars(finalPrice(item))}`}
               onClick={(e) => setPicked({ item, at: e.timeStamp, from: e.currentTarget.querySelector('.front').getBoundingClientRect() })}>
               <span className="side"><img src={`/${id}/${item.id}-putar.webp`} width="5760" height="680" loading="lazy" alt="" /></span>

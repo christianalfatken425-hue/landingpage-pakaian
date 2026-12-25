@@ -13,7 +13,7 @@ export function pickItem(x, homes, active, front, push) {
 /** Menghidupkan rel; mengembalikan fungsi pembersih. */
 export function initRail(rail) {
   const items = [...rail.children].map((li) => ({
-    li, link: li.querySelector('button'), side: li.querySelector('.side'), strip: li.querySelector('.side img'), front: li.querySelector('.front'),
+    li, link: li.querySelector('button'), strip: li.querySelector('.side img'), front: li.querySelector('.front'),
     x: 0, vx: 0, turn: 0, vTurn: 0, swing: 0, vSwing: 0,
   }));
   if (!items.length) return;
@@ -64,12 +64,9 @@ export function initRail(rail) {
   function draw(it, i) {
     it.li.style.transform = `translateX(${homes[i] + it.x}px)`;
     it.link.style.transform = `rotate(${it.swing}deg)`;
-    const frame = Math.max(0, Math.floor(it.turn * FRAMES + 0.001));
-    const showSide = frame < FRAMES;
-    if (showSide) it.strip.style.transform = `translateX(${-100 * frame / FRAMES}%)`;
-    it.side.style.visibility = showSide ? '' : 'hidden';
-    // Foto depan memudar masuk selama bingkai terakhir, jadi pergantiannya tidak meloncat.
-    it.front.style.opacity = Math.max(0, Math.min(1, (it.turn - 1) * FRAMES + 1));
+    const frame = Math.max(0, Math.min(FRAMES - 1, Math.floor(it.turn * FRAMES + 0.001)));
+    it.strip.style.transform = `translateX(${-100 * frame / FRAMES}%)`;
+    it.li.classList.toggle('is-front', frame === FRAMES - 1); // fade ke foto depan ada di CSS
   }
 
   function tick(now) {
